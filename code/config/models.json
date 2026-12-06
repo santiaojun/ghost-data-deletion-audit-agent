@@ -1,0 +1,21 @@
+{
+  "description": "Model per AI task: the smallest model that met the task's accuracy bar in code/evaluation/ai_eval.py (results in code/evaluation/ai_eval_results.json). Re-run the evaluation before changing a model or prompt version.",
+  "tasks": {
+    "intent": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "prompt": "intent",
+      "bar": "100% on the LLM-routed set (10 eval non-deletion, 20 free-form samples, 17 custom cases) with no flagged answers",
+      "measured": "Prompt v2, routed set 47/47 for Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Gemini 3.5 Flash-Lite, 3.8 Flash, 4 Argon; full pipeline 518/518; Haiku LLM-only 518/518. Haiku is also the cheapest per item ($0.000148 vs $0.000287 for Gemini 3.5 Flash-Lite)."
+    },
+    "image_extract": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "prompt": "image_extract",
+      "bar": "core precision 1.0 (no invented or misassigned identifier) and core recall >= 0.95 over the 11 screenshots",
+      "measured": "Claude Haiku 5.5 P=0.943 R=0.962; Sonnet 5.5 P=1.0 R=1.0 (refs 0.957/1.0); Opus 5.5 P=1.0 R=0.981; Gemini 3.5 Flash-Lite P=1.0 R=1.0 (refs 0.741/0.909); Gemini 3.8 Flash P=0.981 R=1.0; Gemini 4 Argon P=1.0 R=1.0 (refs 0.917/1.0). No Gemini model is more accurate than Sonnet 5.5, so production is unchanged."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# OPTIONAL: Gemini model comparison only (code/evaluation/ai_eval.py and
+# code/tests/test_gemini_provider.py, which skips without it). The production
+# pipeline never imports google-genai. Every version pinned, including the
+# transitive dependencies it adds beyond requirements.txt.
+#   python -m pip install -r code/requirements.txt -r code/requirements-optional.txt
+
+-r requirements.txt
+
+# direct
+google-genai==2.33.0
+
+# transitive (in addition to requirements.txt)
+cffi==2.1.1
+charset-normalizer==3.4.7
+cryptography==50.0.2
+google-auth==2.62.0
+pyasn1==0.6.3
+pyasn1-modules==0.4.2
+pycparser==3.0
+requests==2.34.2
+tenacity==9.1.4
+urllib3==2.7.0
+websockets==17.1

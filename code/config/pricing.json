@@ -1,0 +1,39 @@
+{
+  "currency": "USD",
+  "unit": "per million tokens",
+  "sources": {
+    "anthropic": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_on": "2026-10-25",
+      "notes": "First-party API, standard (non-batch) rates, global routing. Claude Haiku 5.5 has a higher tier for prompts over 100,000 tokens. Cache reads on Opus 5.5 and Sonnet 5.5 are 0.05x base input."
+    },
+    "google": {
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checked_on": "2026-10-25",
+      "page_last_updated": "2026-10-22",
+      "notes": "Gemini API paid tier, Standard rates. Output prices include thinking tokens. Rates below are the ones valid on the check date; the page announces increases: Gemini 4 Argon to $4.00 / $20.00 (cache $0.20) from 2026-12-01, Gemini 3.8 Flash to $1.50 / $7.50 (cache $0.15) from 2027-01-01."
+    }
+  },
+  "models": {
+    "anthropic/claude-haiku-5-5": {
+      "input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_read": 0.01,
+      "long_prompt_threshold_tokens": 100000,
+      "long_prompt": {"input": 0.50, "output": 2.50, "cache_write_5m": 0.625, "cache_read": 0.05}
+    },
+    "anthropic/claude-sonnet-5-5": {
+      "input": 2.00, "output": 10.00, "cache_write_5m": 2.50, "cache_read": 0.10
+    },
+    "anthropic/claude-opus-5-5": {
+      "input": 4.00, "output": 20.00, "cache_write_5m": 5.00, "cache_read": 0.20
+    },
+    "google/gemini-3.5-flash-lite": {
+      "input": 0.30, "output": 2.50, "cache_read": 0.03
+    },
+    "google/gemini-3.8-flash": {
+      "input": 0.75, "output": 3.75, "cache_read": 0.075
+    },
+    "google/gemini-4-argon": {
+      "input": 2.00, "output": 10.00, "cache_read": 0.10
+    }
+  }
+}
